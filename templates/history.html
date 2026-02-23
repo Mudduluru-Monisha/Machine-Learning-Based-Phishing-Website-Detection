@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection History - Phishing Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=13.5">
+</head>
+<body>
+    <div class="top-nav">
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/about" class="nav-link">About Us</a>
+        <a href="/history" class="nav-link">History</a>
+        <a href="/logout" class="nav-link">Logout</a>
+        <div class="profile-nav-icon" onclick="window.location.href='/profile'" title="Profile">
+            <span>👤</span>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1 class="title" style="font-size: 32px;">Detection History</h1>
+                <p class="subtitle" style="font-size: 20px;">Review your past URL checks and their results</p>
+            </div>
+
+            {% if history %}
+                <div class="scan-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="margin: 0; font-size: 20px;">Your Scan History</h3>
+                        <button onclick="confirmClearHistory()" class="btn btn-secondary" style="background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.3); color: #8b5cf6; backdrop-filter: blur(5px);">
+                            Clear History
+                            <span>🗑️</span>
+                        </button>
+                    </div>
+                    <div class="history-table">
+                        <table style="text-align: justify; width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: left; padding: 12px; font-weight: 600;">URL</th>
+                                    <th style="text-align: center; padding: 12px; font-weight: 600;">Result</th>
+                                    <th style="text-align: center; padding: 12px; font-weight: 600;">Probability</th>
+                                    <th style="text-align: center; padding: 12px; font-weight: 600;">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for scan in history %}
+                                <tr>
+                                    <td style="text-align: left; padding: 12px; word-break: break-all; max-width: 300px;">{{ scan.url }}</td>
+                                    <td style="text-align: center; padding: 12px;">
+                                        {% if scan.result == 'Legitimate' %}
+                                            <span class="legitimate" style="color: #16a34a; font-weight: 600;">✓ {{ scan.result }}</span>
+                                        {% else %}
+                                            <span class="phishing">⚠ {{ scan.result }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td style="text-align: center; padding: 12px;">{{ scan.probability }}%</td>
+                                    <td style="text-align: center; padding: 12px;">{{ scan.date }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% else %}
+                <div class="scan-section">
+                    <div class="soft-icon soft-icon-purple" style="margin: 0 auto 20px; font-size: 48px;">📋</div>
+                    <h2>No History Yet</h2>
+                    <p>You haven't scanned any URLs yet. Start by checking a URL for phishing threats.</p>
+                    <br>
+                    <a href="/dashboard" class="btn btn-primary">
+                        Check a URL
+                        <span>🔍</span>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+function confirmClearHistory() {
+    if (confirm('Are you sure you want to clear all your scan history? This action cannot be undone.')) {
+        // Send request to clear history
+        fetch('/clear_history', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            credentials: 'same-origin'
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Response data:', data); // Debug log
+            if (data.success) {
+                // Reload the page to show updated history
+                window.location.reload();
+            } else {
+                alert('Failed to clear history: ' + (data.error || 'Unknown error'));
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred: ' + error.message);
+        });
+    }
+}
+</script>

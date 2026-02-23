@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Phishing Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=13.2">
+</head>
+<body>
+    <div class="top-nav">
+        <div class="nav-links">
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+            <a href="/about" class="nav-link">About Us</a>
+            <a href="/history" class="nav-link">History</a>
+            <a href="/profile" class="nav-link">Profile</a>
+            <a href="/logout" class="nav-link">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1 class="title">Welcome to Phishing Website Detection</h1>
+                <p class="subtitle">Protect yourself with our advanced detection system</p>
+            </div>
+
+            <div class="scan-section">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="text-align: left; flex: 1; display: flex; align-items: center; gap: 15px;">
+                        <div class="soft-icon soft-icon-purple" style="margin: 0;">🔍</div>
+                        <div>
+                            <h2 style="margin-bottom: 10px; font-size: 24px;">Check Website URL</h2>
+                            <p style="margin: 0; font-size: 18px;">Enter a URL to check if it's safe or potentially malicious</p>
+                        </div>
+                    </div>
+                    <div style="flex: 0 0 auto; max-width: 200px;">
+                        <a href="/scan" class="btn btn-primary" style="width: 100%;">
+                            Check URL
+                            <span>🔍</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;">
+                        <div class="soft-icon soft-icon-purple" style="margin: 0;">📊</div>
+                        <h3 style="margin: 0; font-size: 22px;">Real-time Statistics</h3>
+                    </div>
+                    <p style="font-size: 18px;">Track your scanning activity and detection results in real-time</p>
+                </div>
+                <div class="stat-card">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;">
+                        <div class="soft-icon soft-icon-purple" style="margin: 0;">✓</div>
+                        <h3 style="margin: 0; font-size: 22px;">Detection Records</h3>
+                    </div>
+                    <p style="font-size: 18px;">View complete history of all URLs you've scanned for phishing threats</p>
+                </div>
+                <div class="stat-card">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;">
+                        <div class="soft-icon soft-icon-purple" style="margin: 0;">🎯</div>
+                        <h3 style="margin: 0; font-size: 22px;">Performance Metrics</h3>
+                    </div>
+                    <p style="font-size: 18px;">Monitor accuracy and performance of our phishing detection system</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px;"></div>
+
+            <div class="scan-section">
+                <h2 style="margin-bottom: 20px; font-size: 24px;">How It Works</h2>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;">
+                            <div class="soft-icon soft-icon-purple" style="margin: 0;">🔍</div>
+                            <h3 style="margin: 0; font-size: 18px;">URL Analysis</h3>
+                        </div>
+                        <p style="font-size: 18px;">Advanced algorithms analyze website URLs for suspicious patterns, malicious indicators, and security threats to protect your online safety</p>
+                    </div>
+                    <div class="stat-card">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;">
+                            <div class="soft-icon soft-icon-purple" style="margin: 0;">🛡️</div>
+                            <h3 style="margin: 0; font-size: 18px;">Threat Detection</h3>
+                        </div>
+                        <p style="font-size: 18px;">Comprehensive security checks identify phishing attempts, fraudulent websites, and dangerous content to keep you protected online</p>
+                    </div>
+                    <div class="stat-card">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px;">
+                            <div class="soft-icon soft-icon-purple" style="margin: 0;">📊</div>
+                            <h3 style="margin: 0; font-size: 18px;">Risk Assessment</h3>
+                        </div>
+                        <p style="font-size: 18px;">Detailed risk evaluation with confidence scores helps you make informed decisions about website safety and potential threats</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

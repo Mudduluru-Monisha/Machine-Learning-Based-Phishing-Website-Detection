@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=13.3">
+</head>
+<body>
+    <div class="top-nav">
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/about" class="nav-link">About Us</a>
+        <a href="/history" class="nav-link">History</a>
+        <a href="/logout" class="nav-link">Logout</a>
+        <div class="profile-nav-icon" onclick="window.location.href='/profile'" title="Profile">
+            <span>👤</span>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1 class="title" style="font-size: 48px;">Phishing Detection</h1>
+                <p class="subtitle" style="font-size: 20px;">Analyze any URL for potential phishing threats</p>
+            </div>
+
+            {% if result %}
+                <div class="result-card">
+                    <div class="result-header">
+                        {% if result.prediction == 'Legitimate' %}
+                            <div class="scan-section">
+                                <div class="shield-icon" style="margin: 0 auto 20px; background: #07732f;">✓</div>
+                                <h2 class="result-title legitimate" style="font-size: 28px; color: #16a34a; text-shadow: 0 0 8px rgba(22, 163, 74, 0.3);">Legitimate Website</h2>
+                                <p style="font-size: 18px;">This website appears to be safe and legitimate</p>
+                            </div>
+                        {% else %}
+                            <div class="scan-section">
+                                <div class="shield-icon" style="margin: 0 auto 20px; background: #f56565;">⚠</div>
+                                <h2 class="result-title phishing" style="font-size: 28px;">Phishing Website Detected</h2>
+                                <p style="font-size: 18px;">Warning: This website shows characteristics of phishing sites</p>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="scan-section">
+                        <h3 style="font-size: 24px;">Detection Confidence</h3>
+                        <div class="confidence-bar">
+                            {% if result.prediction == 'Legitimate' %}
+                                <div class="confidence-fill" style="width: {{ result.probability }}%; background: linear-gradient(90deg, #22c55e, #16a34a);"></div>
+                            {% else %}
+                                <div class="confidence-fill" style="width: {{ result.probability }}%; background: linear-gradient(90deg, #f87171, #ef4444);"></div>
+                            {% endif %}
+                        </div>
+                        <p style="font-size: 18px;"><strong>{{ result.prediction }} Probability: {{ result.probability }}%</strong></p>
+                    </div>
+
+                    <div class="scan-section">
+                        <h3 style="font-size: 24px;">Feature Analysis</h3>
+                        <div class="feature-grid">
+                            <div class="feature-item" onclick="toggleFeatureDetail(this)" style="cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: center; min-height: 80px;">
+                                <div class="feature-name" style="font-size: 17px; font-weight: 600;">URL Length</div>
+                                <div class="feature-value" style="font-size: 20px; font-weight: 700;">{{ result.features.url_length }}</div>
+                                <div class="feature-detail" style="display: none; margin-top: 10px; padding: 10px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; text-align: center;">
+                                    <small><strong>Analysis:</strong> Longer URLs are often associated with phishing attempts as they try to hide malicious domains.</small>
+                                </div>
+                            </div>
+                            <div class="feature-item" onclick="toggleFeatureDetail(this)" style="cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: center; min-height: 80px;">
+                                <div class="feature-name" style="font-size: 17px; font-weight: 600;">Number of Dots</div>
+                                <div class="feature-value" style="font-size: 20px; font-weight: 700;">{{ result.features.num_dots }}</div>
+                                <div class="feature-detail" style="display: none; margin-top: 10px; padding: 10px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; text-align: center;">
+                                    <small><strong>Analysis:</strong> Excessive dots can indicate attempts to obscure the true domain name.</small>
+                                </div>
+                            </div>
+                            <div class="feature-item" onclick="toggleFeatureDetail(this)" style="cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: center; min-height: 80px;">
+                                <div class="feature-name" style="font-size: 17px; font-weight: 600;">Number of Hyphens</div>
+                                <div class="feature-value" style="font-size: 20px; font-weight: 700;">{{ result.features.num_hyphens }}</div>
+                                <div class="feature-detail" style="display: none; margin-top: 10px; padding: 10px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; text-align: center;">
+                                    <small><strong>Analysis:</strong> Multiple hyphens are commonly used in phishing URLs to mimic legitimate sites.</small>
+                                </div>
+                            </div>
+                            <div class="feature-item" onclick="toggleFeatureDetail(this)" style="cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: center; min-height: 80px;">
+                                <div class="feature-name" style="font-size: 17px; font-weight: 600;">Number of Slashes</div>
+                                <div class="feature-value" style="font-size: 20px; font-weight: 700;">{{ result.features.num_slashes }}</div>
+                                <div class="feature-detail" style="display: none; margin-top: 10px; padding: 10px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; text-align: center;">
+                                    <small><strong>Analysis:</strong> Unusual slash patterns may indicate URL manipulation attempts.</small>
+                                </div>
+                            </div>
+                            <div class="feature-item" onclick="toggleFeatureDetail(this)" style="cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: center; min-height: 80px;">
+                                <div class="feature-name" style="font-size: 17px; font-weight: 600;">Number of Digits</div>
+                                <div class="feature-value" style="font-size: 20px; font-weight: 700;">{{ result.features.num_digits }}</div>
+                                <div class="feature-detail" style="display: none; margin-top: 10px; padding: 10px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; text-align: center;">
+                                    <small><strong>Analysis:</strong> High digit counts can suggest random or encoded malicious URLs.</small>
+                                </div>
+                            </div>
+                            <div class="feature-item" onclick="toggleFeatureDetail(this)" style="cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: center; min-height: 80px;">
+                                <div class="feature-name" style="font-size: 17px; font-weight: 600;">Has @ Symbol</div>
+                                <div class="feature-value" style="font-size: 20px; font-weight: 700;">{{ result.features.has_at }}</div>
+                                <div class="feature-detail" style="display: none; margin-top: 10px; padding: 10px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; text-align: center;">
+                                    <small><strong>Analysis:</strong> Missing @ symbol in URLs can indicate credential harvesting attempts.</small>
+                                </div>
+                            </div>
+                            <div class="feature-item" onclick="toggleFeatureDetail(this)" style="cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: center; min-height: 80px;">
+                                <div class="feature-name" style="font-size: 17px; font-weight: 600;">Has HTTPS</div>
+                                <div class="feature-value" style="font-size: 20px; font-weight: 700;">{{ result.features.has_https }}</div>
+                                <div class="feature-detail" style="display: none; margin-top: 10px; padding: 10px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; text-align: center;">
+                                    <small><strong>Analysis:</strong> Lack of HTTPS can indicate unsecured or suspicious sites.</small>
+                                </div>
+                            </div>
+                            <div class="feature-item" onclick="toggleFeatureDetail(this)" style="cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: center; min-height: 80px;">
+                                <div class="feature-name" style="font-size: 17px; font-weight: 600;">Has IP Address</div>
+                                <div class="feature-value" style="font-size: 20px; font-weight: 700;">{{ result.features.has_ip }}</div>
+                                <div class="feature-detail" style="display: none; margin-top: 10px; padding: 10px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; text-align: center;">
+                                    <small><strong>Analysis:</strong> Direct IP addresses instead of domain names are often used in phishing.</small>
+                                </div>
+                            </div>
+                            <div class="feature-item" onclick="toggleFeatureDetail(this)" style="cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; justify-content: center; min-height: 80px;">
+                                <div class="feature-name" style="font-size: 17px; font-weight: 600;">Number of Subdomains</div>
+                                <div class="feature-value" style="font-size: 20px; font-weight: 700;">{{ result.features.num_subdomains }}</div>
+                                <div class="feature-detail" style="display: none; margin-top: 10px; padding: 10px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; text-align: center;">
+                                    <small><strong>Analysis:</strong> Multiple subdomains can be used to create convincing fake URLs.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: center; gap: 10px; margin-top: 30px;">
+                        <a href="/scan" class="btn btn-primary" style="min-width: 250px;">Check Another URL</a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="scan-section">
+                    <h2 style="margin-bottom: 30px; font-size: 24px;">Enter a website URL to check</h2>
+                    <form method="POST" action="/scan">
+                        <input type="url" name="url" class="scan-input" placeholder="Enter a website URL..." required>
+                        <button type="submit" class="btn btn-primary scan-btn" style="max-width: 200px;">
+                            Check URL
+                            <span>🔍</span>
+                        </button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+let openFeature = null;
+
+function toggleFeatureDetail(element) {
+    const detail = element.querySelector('.feature-detail');
+    
+    // Close previously open feature if different from current
+    if (openFeature && openFeature !== element) {
+        const openDetail = openFeature.querySelector('.feature-detail');
+        openDetail.style.display = 'none';
+        openFeature.style.background = 'rgba(255, 255, 255, 0.6)';
+        openFeature.style.transform = 'scale(1)';
+    }
+    
+    // Toggle current feature
+    if (detail.style.display === 'none') {
+        detail.style.display = 'block';
+        element.style.background = 'rgba(139, 92, 246, 0.2)';
+        element.style.transform = 'scale(1.02)';
+        openFeature = element;
+    } else {
+        detail.style.display = 'none';
+        element.style.background = 'rgba(255, 255, 255, 0.6)';
+        element.style.transform = 'scale(1)';
+        openFeature = null;
+    }
+}
+</script>

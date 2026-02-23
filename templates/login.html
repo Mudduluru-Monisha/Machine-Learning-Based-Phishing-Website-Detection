@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Phishing Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=13.8">
+</head>
+<body>
+    <div class="top-nav">
+        <a href="/signup" class="nav-link">Sign Up</a>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1 class="title">Welcome Back</h1>
+                <p class="subtitle">Access your account</p>
+            </div>
+
+            {% if message %}
+                <div class="alert alert-info">{{ message }}</div>
+            {% endif %}
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/login" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username or Email</label>
+                    <input type="text" id="username" name="username" class="form-input" placeholder="Enter your email" required style="color: #000000; ::placeholder { color: #000000; }">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required style="color: #000000; ::placeholder { color: #000000; }">
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <span id="password-icon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div style="text-align: right; margin-bottom: 20px;">
+                    <a href="/forgot_password" class="link" style="color: #000000;">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Login
+                    <span>→</span>
+                </button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="font-size: 18px;">New User? <a href="/signup" class="link" style="font-weight: 700; color: #7c3aed; text-decoration: underline;">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+function togglePassword(fieldId) {
+    const passwordField = document.getElementById(fieldId);
+    const icon = document.getElementById('password-icon');
+    
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        icon.textContent = '👁️';
+    } else {
+        passwordField.type = 'password';
+        icon.textContent = '👁️';
+    }
+}
+</script>

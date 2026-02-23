@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Phishing Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=12.2">
+</head>
+<body>
+    <div class="top-nav">
+        <a href="/login" class="nav-link">Login</a>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1 class="title">Create Account</h1>
+                <p class="subtitle">Join us to protect yourself from online threats</p>
+            </div>
+
+            {% if message %}
+                <div class="alert alert-info">{{ message }}</div>
+            {% endif %}
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="/signup" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-input" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="password" name="password" class="form-input" placeholder="Enter password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <span id="password-icon">👁️</span>
+                        </button>
+                    </div>
+                    <p style="color: #4a5568; font-size: 14px; margin-top: 8px; font-weight: 500;">Password must contain at least 8 characters, 1 uppercase, 1 number, and 1 special character</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirm_password">Confirm Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="confirm_password" name="confirm_password" class="form-input" placeholder="Confirm password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirm_password')">
+                            <span id="confirm-password-icon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Sign Up
+                    <span>→</span>
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="font-size: 18px;">Already have an account? <a href="/login" class="link" style="font-weight: 700; color: #7c3aed; text-decoration: underline;">Login</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+function togglePassword(fieldId) {
+    const passwordField = document.getElementById(fieldId);
+    const iconId = fieldId === 'password' ? 'password-icon' : 'confirm-password-icon';
+    const icon = document.getElementById(iconId);
+    
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        icon.textContent = '👁️';
+    } else {
+        passwordField.type = 'password';
+        icon.textContent = '👁️';
+    }
+}
+</script>

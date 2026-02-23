@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Phishing Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=12.9">
+</head>
+<body>
+    <div class="top-nav">
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/about" class="nav-link">About Us</a>
+        <a href="/history" class="nav-link">History</a>
+        <a href="/logout" class="nav-link">Logout</a>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="header">
+                <h1 class="title">My Profile</h1>
+                <p class="subtitle">Manage your account information</p>
+            </div>
+
+            {% if message %}
+                <div class="alert alert-info">{{ message }}</div>
+            {% endif %}
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <div class="scan-section" style="background: rgba(255, 255, 255, 0.4); border-radius: 15px; padding: 30px; margin-bottom: 30px; text-align: center; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); backdrop-filter: blur(5px); border: 1px solid rgba(255, 255, 255, 0.3); max-width: 1200px; margin-left: auto; margin-right: auto;">
+                <div style="display: grid; grid-template-columns: 120px 1fr; gap: 25px; align-items: start; text-align: left;">
+                    <!-- Avatar Section -->
+                    <div style="text-align: center;">
+                        <a href="/profile" class="profile-avatar" title="View Profile - {{ user.username }} ({{ user.email }})" 
+                           style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%); 
+                                  color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: bold;
+                                  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.3); border: 2px solid rgba(168, 85, 247, 0.2);
+                                  transition: all 0.3s ease; text-decoration: none; margin: 0 auto;">
+                            {{ user.username[0].upper() }}
+                        </a>
+                        <div style="margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                            <div style="width: 8px; height: 8px; background: #10b981; border-radius: 50%; animation: pulse 2s infinite;"></div>
+                            <span style="color: #333333; font-size: 14px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">ACTIVE</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Information Grid -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%;">
+                        <!-- Username and Badge -->
+                        <div style="grid-column: 1 / -1; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                            <h2 style="color: #333333; font-size: 28px; margin: 0; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.1);">{{ user.username }}</h2>
+                            <div style="display: flex; gap: 8px;">
+                                <span style="background: rgba(168, 85, 247, 0.3); color: #ffffff; padding: 4px 12px; border-radius: 15px; 
+                                           font-size: 11px; font-weight: 700; border: 1px solid rgba(168, 85, 247, 0.4); box-shadow: 0 2px 4px rgba(168, 85, 247, 0.2);">
+                                    VERIFIED
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Email Card -->
+                        <div style="background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 12px; padding: 15px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                                <span style="color: #a855f7; font-size: 16px;">✉</span>
+                                <h4 style="color: #333333; margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase;">Email Address</h4>
+                            </div>
+                            <p style="color: #333333; margin: 0; font-size: 16px; font-weight: 500; word-break: break-all;">{{ user.email }}</p>
+                        </div>
+                        
+                        <!-- Last Login Card -->
+                        <div style="background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 12px; padding: 15px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                                <span style="color: #a855f7; font-size: 16px;">🕐</span>
+                                <h4 style="color: #333333; margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase;">Last Login</h4>
+                            </div>
+                            <p style="color: #333333; margin: 0; font-size: 16px; font-weight: 500;">{{ user.last_login or 'First time login' }}</p>
+                        </div>
+                        
+                        <!-- Account Status Card -->
+                        <div style="background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 12px; padding: 15px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                                <span style="color: #10b981; font-size: 16px;">✓</span>
+                                <h4 style="color: #333333; margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase;">Account Status</h4>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width: 10px; height: 10px; background: #10b981; border-radius: 50%; box-shadow: 0 0 6px rgba(16, 185, 129, 0.4);"></div>
+                                <p style="color: #333333; margin: 0; font-size: 16px; font-weight: 600;">ACTIVE</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Member Since Card -->
+                        <div style="background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 12px; padding: 15px;">
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                                <span style="color: #a855f7; font-size: 16px;">📅</span>
+                                <h4 style="color: #333333; margin: 0; font-size: 12px; font-weight: 600; text-transform: uppercase;">Member Since</h4>
+                            </div>
+                            <p style="color: #333333; margin: 0; font-size: 16px; font-weight: 500;">{{ user.joined_date }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+            @keyframes pulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.5; }
+            }
+            </style>
+
+            <div class="scan-section">
+                <h3 style="text-align: center; margin-bottom: 20px;">Account Information</h3>
+                <form method="POST" action="/profile">
+                    <div class="form-group">
+                        <label class="form-label" for="username" style="text-align: left; color: #000000;">Username</label>
+                        <input type="text" id="username" name="username" class="form-input" value="{{ user.username }}" required style="text-align: left; color: #000000;">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email" style="text-align: left; color: #000000;">Email</label>
+                        <input type="email" id="email" name="email" class="form-input" value="{{ user.email }}" required style="text-align: left; color: #000000;">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="joined_date" style="text-align: left; color: #000000;">Joined Date</label>
+                        <input type="text" id="joined_date" class="form-input" value="{{ user.joined_date }}" readonly style="background: rgba(255, 255, 255, 0.1); text-align: left; color: #000000;">
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button type="button" class="btn btn-primary" onclick="togglePasswordFields()">
+                            Change Password
+                            <span>🔐</span>
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Edit Profile
+                            <span>✏️</span>
+                        </button>
+                    </div>
+
+                    <div id="password-fields" style="display: none; margin-top: 20px; padding: 20px; background: rgba(139, 92, 246, 0.1); border-radius: 8px; border: 1px solid rgba(139, 92, 246, 0.3);">
+                        <h4 style="margin-bottom: 15px; color: #000000; text-align: center; font-size: 18px; font-weight: 700;">Change Password</h4>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="current_password" style="text-align: left; color: #000000;">Current Password</label>
+                            <div style="position: relative;">
+                                <input type="password" id="current_password" name="current_password" class="form-input" placeholder="Enter current password" required style="padding-right: 40px; text-align: left; color: #000000;">
+                                <span onclick="togglePasswordVisibility('current_password', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; user-select: none;">👁</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="new_password" style="text-align: left; color: #000000;">New Password</label>
+                            <div style="position: relative;">
+                                <input type="password" id="new_password" name="new_password" class="form-input" placeholder="Enter new password" required style="padding-right: 40px; text-align: left; color: #000000;">
+                                <span onclick="togglePasswordVisibility('new_password', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; user-select: none;">👁</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="confirm_password" style="text-align: left; color: #000000;">Confirm Password</label>
+                            <div style="position: relative;">
+                                <input type="password" id="confirm_password" name="confirm_password" class="form-input" placeholder="Confirm password" required style="padding-right: 40px; text-align: left; color: #000000;">
+                                <span onclick="togglePasswordVisibility('confirm_password', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; user-select: none;">👁</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" formaction="/change_password" style="margin-top: 10px;">
+                            Update Password
+                            <span>🔐</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="scan-section">
+                <h3 style="margin-bottom: 25px;">Activity Summary</h3>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ stats.total_scans }}</div>
+                        <div class="stat-label">URL's Checked</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number legitimate">{{ stats.legitimate }}</div>
+                        <div class="stat-label">Legitimate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number phishing">{{ stats.phishing }}</div>
+                        <div class="stat-label">Phishing</div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="scan-section">
+                <h3>Account Management</h3>
+                <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+                    <a href="/delete_account" class="btn btn-secondary" style="background: #ef4444; border-color: #dc2626;">
+                        Delete Account
+                        <span>🗑️</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+function togglePasswordFields() {
+    const passwordFields = document.getElementById('password-fields');
+    if (passwordFields.style.display === 'none') {
+        passwordFields.style.display = 'block';
+    } else {
+        passwordFields.style.display = 'none';
+    }
+}
+
+function togglePasswordVisibility(inputId, eyeIcon) {
+    const input = document.getElementById(inputId);
+    if (input.type === 'password') {
+        input.type = 'text';
+        eyeIcon.textContent = '👁';
+    } else {
+        input.type = 'password';
+        eyeIcon.textContent = '👁';
+    }
+}
+</script>
